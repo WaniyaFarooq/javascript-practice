@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+    font-family: Arial;
+}
+  
+    .subscribe-btn{
+        border: none ;
+        background-color: black;
+        color: aliceblue;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        padding-left: 15px;
+        padding-right: 15px;
+        font-weight:bold;
+        border-radius: 50px;
+        cursor: pointer;
+        margin-top: 7px;
+
+    }
+    .is-subscribed {
+        background-color: gray;
+        color :black;
+    }
+
+</style>
+<body>
+    <p>Youtube subscribe button</p>
+    <button onclick="
+   subscribe();
+    " class="js-subscribe-button subscribe-btn">Subscribe</button>
+
+    <script>
+        function subscribe(){
+            const btnElement =  document.querySelector('.js-subscribe-button');
+
+   if(btnElement.innerText ==='Subscribe'){
+   btnElement.innerHTML = 'Subscribed';
+   btnElement.classList.add('is-subscribed')
+   }
+   else {
+   btnElement.innerHTML = 'Subscribe';
+      btnElement.classList.remove('is-subscribed')
+   }
+        }
+    </script>
+</body>
+</html>

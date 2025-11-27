@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coin_Flip_game</title>
+</head>
+<body>
+    <button onclick="playgame('head')">Head</button>
+    <button onclick="playgame('tail')">Tail</button>
+    <button onclick="alert(`You won: ${score.win}    you lose: ${score.lose}`);">Score Card</button>
+    
+  
+   
+    <script>
+        let score =  JSON.parse(localStorage.getItem('score'))|| {win:0,
+        lose :0}
+ 
+function playgame(guess){
+    let comp = Math.random();
+   comp = comp>0.5?'head':'tail';
+    if (guess===comp)
+    score.win++ ;
+    else score.lose++;
+
+
+    localStorage.setItem('score',JSON.stringify(score));
+}
+    </script>
+    
+</body>
+</html>

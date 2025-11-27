@@ -1,0 +1,29 @@
+body{
+    background-color: rgb(0, 0, 0);
+font-family: Arial, Helvetica, sans-serif;
+}
+.cal{
+    color: white;
+    font-size: 40px;
+    margin: 30px 2px;
+}
+.keys{
+color: aliceblue;
+background-color: rgb(63, 61, 61);
+border: 0 ;
+height :60px;
+width:60px;
+border-radius: 100px;
+font-size: 30px;
+margin:0px 4px ;
+
+}
+
+.clear{
+    font-size: 20px;
+}
+
+.operators{
+    color: white;
+    background-color: orange;
+}

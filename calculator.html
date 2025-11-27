@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="calculator.css">
+  </head>
+  <body>
+    <!-- Create an element to display the calculation. -->
+    <p class="js-calculation cal"></p>
+
+    <p>
+      <button onclick="
+        updateCalculation('1');
+      "
+      class="
+      numbers keys
+      "
+      >1</button>
+
+      <button onclick="
+        updateCalculation('2');
+      "
+      class="
+      numbers keys
+      "
+      >2</button>
+
+      <button onclick="
+        updateCalculation('3');
+      "
+      class="
+      numbers keys
+      "
+      >3</button>
+
+      <button onclick="
+        updateCalculation(' + ');
+      "
+      class="
+      operators keys
+      "
+      >+</button>
+    </p>
+
+    <p>
+      <button onclick="
+        updateCalculation('4');
+      "
+      class="
+      numbers keys
+      "
+      >4</button>
+
+      <button onclick="
+        updateCalculation('5');
+      "
+      class="
+      numbers keys
+      "
+      >5</button>
+
+      <button onclick="
+        updateCalculation('6');
+      "
+      class="
+      numbers keys
+      "
+      >6</button>
+
+      <button onclick="
+        updateCalculation(' - ');
+      "
+      class="
+      operators keys
+      "
+      >-</button>
+    </p>
+
+    <p>
+      <button onclick="
+        updateCalculation('7');
+      "
+      class="
+      numbers keys
+      "
+      >7</button>
+
+      <button onclick="
+        updateCalculation('8');
+      "
+      class="
+      numbers keys
+      "
+      >8</button>
+
+      <button onclick="
+        updateCalculation('9');
+      "
+      class="
+      numbers keys
+      "
+      >9</button>
+
+      <button onclick="
+        updateCalculation(' * ');
+      "
+      class="
+       operators keys
+      "
+      >*</button>
+    </p>
+
+    <p>
+      <button onclick="
+        updateCalculation('0');
+      "
+      class="
+      numbers keys
+      "
+      >0</button>
+
+      <button onclick="
+        updateCalculation('.');
+      "
+      class="
+      numbers keys
+      "
+      >.</button>
+
+      <button onclick="
+        // Note: eval() takes a string and runs it as code.
+        // Avoid using eval() in real world projects since
+        // it can potentially be given harmful code to run.
+        // Only use eval() for learning purposes.
+        calculation = eval(calculation);
+
+        // Display the calculation on the page
+        // instead of console.log
+        displayCalculation();
+
+        localStorage.setItem('calculation', calculation);
+      "
+      class="
+      numbers keys
+      "
+      >=</button>
+
+      <button onclick="
+        updateCalculation(' / ');
+      "
+      class="
+      operators keys
+      "
+      >/</button>
+    </p>
+
+    <p>
+      <button onclick="
+        calculation = '';
+
+        // Display the calculation on the page
+        // instead of console.log
+        displayCalculation();
+
+        localStorage.setItem('calculation', calculation);
+      "
+      class="
+      numbers keys clear
+      "
+      >Clear</button>
+    </p>
+
+    <script>
+      let calculation = localStorage.getItem('calculation') || '';
+
+      // Display the calculation when the page first loads.
+      displayCalculation();
+
+      function updateCalculation(value) {
+        calculation += value;
+
+        // Display the calculation on the page
+        // instead of console.log
+        displayCalculation();
+
+        localStorage.setItem('calculation', calculation);
+      }
+
+      function displayCalculation() {
+        document.querySelector('.js-calculation')
+          .innerHTML = calculation;
+      }
+    </script>
+  </body>
+</html>

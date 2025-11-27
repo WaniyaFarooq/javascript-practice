@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock paper scissors</title>
+    <link rel="stylesheet" href="11.rock_paper_scissor.css">
+    
+</head>
+
+
+<body>
+   
+    <h1 class="title">Rock Paper scissors</h1>
+
+    <button onclick="playgame('Rock');" class="move-btn"><img src="/imgs/rock-emoji.png" class="move-icon"
+            alt="rock"></button>
+
+
+    <button onclick="playgame('Paper');" class="move-btn"><img src="/imgs/paper-emoji.png" class="move-icon"
+            alt="Paper"></button>
+
+
+    <button onclick="playgame('scissors');" class="move-btn"><img src="/imgs/scissors-emoji.png" class="move-icon"
+            alt="scissors"></button>
+
+    <p class="js-result result"></p>
+    <p class="js-moves moves"></p>
+    <p class="js-score  score"></p>
+
+    <button onclick="
+score.loses = 0;
+score.wins = 0;
+score.ties = 0;
+localStorage.removeItem('score');
+updateScore();"
+class="reset-btn">Reset Score</button>
+<script src="11.rock_paper_scissor.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon shipping calculator</title>
+    <style>
+        .cost-input {
+        font-size: 15px; 
+        padding: 10px;
+        cursor: pointer;
+        margin-top: 7px;
+        }
+        .btn-calculate{
+            background-color: green;
+            color: whitesmoke;
+            padding: 12px 50px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <p> Order under $40 = $10 shipping</p>
+    <p> Order over $40 = free shipping</p>
+
+    <input type="number"
+    onkeydown="
+    handleCostkey(event)
+    " placeholder="Cost of order" class="js-cal-text cost-input" >
+    <button onclick="
+    calculate();
+    "  class="btn-calculate">Calculate</button>
+
+    <p class="result"></p>
+
+
+   <script>
+ 
+    function handleCostkey(event){
+    if(event.key ==='Enter'){
+    calculate();
+    }
+    }
+    function calculate(){
+        const orderAmount = Number(document.querySelector('.js-cal-text').value);
+        if (orderAmount < 40) { 
+            document.querySelector('.result').innerHTML =`$${orderAmount+10}`;
+        } else {
+           document.querySelector('.result').innerHTML =`$${orderAmount}`;
+        }
+    }
+
+   </script> 
+</body>
+</html>

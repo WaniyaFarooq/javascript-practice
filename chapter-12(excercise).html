@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title class="ttitle" >App</title>
+</head>
+<body>
+    <button class="js-f" onclick="finished()">Started !</button>
+     <button class="js-button" onclick="
+      displayMessage();
+    ">Add to cart</button>
+    
+    <p class="js-message"></p>
+
+    <script>
+ //12a
+    const add = () =>   console.log(2+3);
+//12b
+    const runTwice =(innerfunc) =>{
+        innerfunc();
+        innerfunc();
+    }
+add();
+runTwice(add);
+
+//12c
+
+function finished(){
+    
+     document.querySelector('.js-f').innerHTML = "loading !"  
+      setTimeout(()=>{document.querySelector('.js-f').innerHTML = "Finished !"
+},5000);
+
+    }
+
+    
+//12c
+let timeoutId;
+
+      function displayMessage() {
+        const messageElement = document.querySelector('.js-message');
+
+        messageElement.innerHTML = 'Added';
+
+        // First, cancel the previous timeout so that
+        // it doesn't remove the message too quickly.
+        clearTimeout(timeoutId);
+
+        timeoutId = setTimeout(function() {
+          messageElement.innerHTML = '';
+        }, 2000);
+      }
+//12g
+setInterval(()=>{ if (document.title === 'App') {
+          document.title = 'New messages';
+        } else {
+          document.title = 'App';}},1000);
+    </script>
+</body>
+</html>
